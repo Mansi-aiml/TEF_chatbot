@@ -31,3 +31,11 @@ Comment: Added per-call and per-request LLM token usage tracking with cost estim
 ## 2026-11-26 15:46
 Files Modified: backend/scripts/ingest.py, CLAUDE.md
 Comment: FAQ ingest now reads module-format files ({"faqs": [...]}) and stringifies ids; re-ingested 606 FAQs (was 39), fixing out-of-scope replies for module questions like "what is pitching".
+
+## 2026-11-30 15:47
+Files Modified: backend/app/services/pipeline.py, backend/app/services/support.py, backend/app/services/language.py, backend/app/services/graph/state.py, frontend/src/App.jsx, CLAUDE.md
+Comment: Out-of-scope questions now auto-create a support ticket and reply with a "ticket created" message (en/ar/fr/pt) instead of the out-of-scope message + feedback prompt; falls back to the old flow if ticket creation fails.
+
+## 2026-11-30 15:47
+Files Modified: backend/faq/customer_service/Applicant_FAQ.json
+Comment: Split 13 compound questions (e.g. ap-004 "What does WAT mean? ...") into separate entries (new ids ap-XXXb) so short queries match; re-ingested FAQs with --reset (1020 total).

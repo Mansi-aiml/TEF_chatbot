@@ -208,7 +208,12 @@ function App() {
       console.log("[Chat] Appending assistant response to chat UI:", botMsg);
       setMessages((prev) => [...prev, botMsg]);
 
-      if (data.out_of_scope) {
+      if (data.out_of_scope && data.escalated) {
+        // Backend already created a support ticket for this question; the
+        // escalation notice on the message tells the user, so no feedback prompt.
+        console.log("[Feedback] Out-of-scope question auto-escalated to a support ticket — no feedback prompt.");
+      } else if (data.out_of_scope) {
+        // Auto ticket creation failed on the backend — let the user opt in manually.
         console.log("[Feedback] Out-of-scope reply — offering feedback prompt.");
         setTimeout(() => setFeedbackStage("asking"), 600);
       } else if (isConversationEnding(text)) {

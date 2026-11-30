@@ -29,5 +29,6 @@ class ChatState(TypedDict, total=False):
     answer: str | None
     escalated: bool
     out_of_scope: bool
+    escalation_reason: str | None
     sources: list[str]
     followup_suggestions: list[str]

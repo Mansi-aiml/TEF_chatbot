@@ -92,3 +92,32 @@ def followup_prefix(code: str | None) -> str:
 
 def out_of_scope_message(code: str | None) -> str:
     return _OUT_OF_SCOPE_MESSAGES[normalize_language(code)]
+
+
+# Sent instead of the out-of-scope message when a question can't be answered
+# and a support ticket was created automatically (see pipeline.handle_message).
+_TICKET_CREATED_MESSAGES: dict[str, str] = {
+    "en": (
+        "I couldn't find an answer to this in my TEF resources, so I've created "
+        "a support ticket for you. Our support team will review your question "
+        "and get back to you."
+    ),
+    "ar": (
+        "لم أتمكن من العثور على إجابة لهذا السؤال في مصادر TEF المتاحة لدي، "
+        "لذلك قمت بإنشاء تذكرة دعم لك. سيراجع فريق الدعم سؤالك ويتواصل معك."
+    ),
+    "fr": (
+        "Je n'ai pas trouvé de réponse à cette question dans mes ressources TEF, "
+        "j'ai donc créé un ticket d'assistance pour vous. Notre équipe d'assistance "
+        "examinera votre question et reviendra vers vous."
+    ),
+    "pt": (
+        "Não encontrei uma resposta para isso nos meus recursos da TEF, por isso "
+        "criei um ticket de suporte para você. A nossa equipe de suporte vai "
+        "analisar a sua pergunta e entrar em contato."
+    ),
+}
+
+
+def ticket_created_message(code: str | None) -> str:
+    return _TICKET_CREATED_MESSAGES[normalize_language(code)]

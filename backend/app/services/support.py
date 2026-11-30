@@ -39,10 +39,11 @@ def create_support_ticket(
 def out_of_scope(state: ChatState) -> dict:
     """Final fallback when neither layer can answer and follow-ups are exhausted.
 
-    Deliberately does NOT create a support ticket — replying with a warm
-    out-of-scope message is friendlier than escalating on the user's behalf.
-    The frontend then shows its feedback prompt, where the user can opt in to
-    a ticket (POST /chat/feedback/ticket) if they still need help.
+    The graph has no DB session, so this node only marks the turn as out of
+    scope; pipeline.handle_message then creates the support ticket
+    automatically and swaps in the "ticket created" reply. The warm
+    out-of-scope message below is only what the user sees if ticket creation
+    fails, in which case the frontend falls back to its feedback prompt.
     """
     reason = "low_confidence" if state.get("kb_hits") else "not_found"
     logger.info("Support: Out of scope (reason=%s) for '%s'", reason, state.get("refined_query"))
@@ -50,6 +51,7 @@ def out_of_scope(state: ChatState) -> dict:
         "answer": out_of_scope_message(state.get("language")),
         "escalated": False,
         "out_of_scope": True,
+        "escalation_reason": reason,
         "followup_suggestions": [],
         "sources": [],
     }
