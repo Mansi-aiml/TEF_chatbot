@@ -39,7 +39,7 @@ When working on any stage of this pipeline, preserve this routing order (FAQ →
 - `backend/app/services/followup.py` — follow-up-question node + the escalation-decision router (counts consecutive unsuccessful turns from `chat_history`, gated by `settings.max_followup_attempts`)
 - `backend/app/services/support.py` — support ticket creation (feedback endpoint) + out-of-scope reply node
 - `backend/app/db/models.py` — `SupportTicket` table
-- `backend/faq/<Category>/*.json` — FAQ content, one JSON array of `{question, answer}` per file, category folders mirror `backend/knowledgebase/`
+- `backend/faq/<Category>/*.json` — FAQ content, either a bare JSON array of `{id, question, answer}` or a module object with entries under `"faqs"`, category folders mirror `backend/knowledgebase/`
 - `backend/knowledgebase/<Category>/...` — knowledge-base source documents (.docx/.pdf/.txt/.md)
 - `backend/scripts/ingest.py` — ingestion script for both collections: `python -m scripts.ingest --collection knowledge_base --path ./knowledgebase` / `--collection faq --path ./faq`
 

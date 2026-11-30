@@ -27,3 +27,7 @@ Comment: Added a "Continue chat" option to the first feedback prompt alongside "
 ## 2026-11-26 10:26
 Files Modified: backend/app/services/llm.py, backend/app/services/pipeline.py, backend/app/api/routes/chat.py, backend/app/core/config.py
 Comment: Added per-call and per-request LLM token usage tracking with cost estimate (logged to terminal and returned as token_usage in /chat response).
+
+## 2026-11-26 15:46
+Files Modified: backend/scripts/ingest.py, CLAUDE.md
+Comment: FAQ ingest now reads module-format files ({"faqs": [...]}) and stringifies ids; re-ingested 606 FAQs (was 39), fixing out-of-scope replies for module questions like "what is pitching".
