@@ -63,9 +63,12 @@ def ingest_faqs(root: Path) -> int:
     total_entries = 0
     for file_path in sorted(root.rglob("*.json")):
         print(f"Reading: {file_path}")
-        entries = json.loads(file_path.read_text(encoding="utf-8"))
+        data = json.loads(file_path.read_text(encoding="utf-8"))
+        # Two supported shapes: a bare array of entries, or a module file
+        # ({"module": ..., "faqs": [...]}) whose entries live under "faqs".
+        entries = data.get("faqs") if isinstance(data, dict) else data
         if not isinstance(entries, list):
-            print(f"skip (not a JSON array): {file_path}")
+            print(f"skip (no FAQ array found): {file_path}")
             continue
 
         source = str(file_path.relative_to(root))
@@ -82,11 +85,11 @@ def ingest_faqs(root: Path) -> int:
                     "source": source,
                     "category":  _category_for(file_path, root),
                     "question": question,
-                    "id": entry["id"],
+                    "id": str(entry["id"]),
                     "keywords": ", ".join(keywords),
                 }
             )
-            ids.append(entry["id"])
+            ids.append(str(entry["id"]))
 
         if not documents:
             print(f"skip (empty): {file_path}")
